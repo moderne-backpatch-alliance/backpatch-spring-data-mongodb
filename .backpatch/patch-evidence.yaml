@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.1.15.1-backpatch-00002
+release: 3.1.15.1-backpatch-00003
 baseline: v3.1.15+backpatch.baseline
 fixes:
   - cve: CVE-2022-22980
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: New in this release; ported onto 3.1.15; fixed at 3.1.15.1-backpatch-00002 (backpatch-spring-data-mongodb@0dfa754).
+    note: Carried from 3.1.15.1-backpatch-00002; ported onto 3.1.15; fixed at 3.1.15.1-backpatch-00002 (backpatch-spring-data-mongodb@0dfa754).
+  - cve: CVE-2026-41711
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/c3b2abf2968d6fdbd4bbbecf58fec0832ea69755
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41711
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/c937802
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 3.1.15; fixed at 2.4.15.1-backpatch-00003 (backpatch-spring-data-commons@c937802).
 tests:
-  commit: 0dfa754086bad81a2b291394975e61350e4ce7eb
-  command: mvn -B -T1 -pl spring-data-mongodb -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-data-mongodb-3.1.15.1-backpatch-00002-tests.zip
-  report_sha256: b901496a1c2ddfd4437b3a5771aa8a047867c6459430d05a4ce69402956bb683
+  commit: 53b08ff5db5107010b85962821a84ee4234c761f
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-commons-2.4.15.1-backpatch-00003-tests.zip
+  report_sha256: 2e0fceb37240830c13d2e7ef2b4e1d59906b4a8dfea5100f2ba8cabe6ec46ca7
   result: pass
-  note: 4448 tests at the patch commit, 42 of them skipped by the suite, 0 failed, 0 errors.
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41711 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v2.4.15.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
