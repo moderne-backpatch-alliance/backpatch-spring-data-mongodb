@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.4.13.1-backpatch-00002
+release: 4.4.13.1-backpatch-00003
 baseline: v4.4.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41695
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: New in this release; ported onto 4.4.13; fixed at 4.4.13.1-backpatch-00002 (backpatch-spring-data-mongodb@fcbe579).
+    note: Carried from 4.4.13.1-backpatch-00002; ported onto 4.4.13; fixed at 4.4.13.1-backpatch-00002 (backpatch-spring-data-mongodb@fcbe579).
+  - cve: CVE-2026-41711
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/c3b2abf2968d6fdbd4bbbecf58fec0832ea69755
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41711
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/5129f21
+    basis: backport
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 4.4.13; fixed at 3.4.13.1-backpatch-00003 (backpatch-spring-data-commons@5129f21).
 tests:
-  commit: fcbe579fde5f9d0afa0efda9e4019fd770c57e36
-  command: mvn -B -T1 -pl spring-data-mongodb -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-mongodb-4.4.13.1-backpatch-00002-tests.zip
-  report_sha256: 367ce4f5526127e219435e37f4344959fe79ba7a1e3529696ef698fd45c343e0
+  commit: 6de42538edaa2bdd907194d14f0356f1f26adc69
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-commons-3.4.13.1-backpatch-00003-tests.zip
+  report_sha256: d6073867bdfef265d0e83fb1bb051bf5df874ca793e8cd447ef31e5f9de2c0fa
   result: pass
-  note: 5617 tests at the patch commit, 169 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (spring-data-parent 3.4.13 builds for Java 17).
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41711 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v3.4.13.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
