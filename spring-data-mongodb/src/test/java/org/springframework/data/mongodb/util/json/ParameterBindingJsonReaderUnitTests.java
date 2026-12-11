@@ -632,6 +632,13 @@ class ParameterBindingJsonReaderUnitTests {
 		assertThat(value.getType()).isEqualTo(BsonBinarySubType.UUID_STANDARD.getValue());
 	}
 
+	@Test // GH-5204
+	void escapesQuotedRegionEndInBoundRegexParameter() {
+
+		Document target = parse("{ 'value': /^\\Q?0\\E/ }", "\\E.*");
+		assertThat(target.get("value")).isEqualTo(new BsonRegularExpression("^\\Q\\E\\\\E\\Q.*\\E"));
+	}
+
 	private static Document parse(String json, Object... args) {
 
 		ParameterBindingJsonReader reader = new ParameterBindingJsonReader(json, args);
