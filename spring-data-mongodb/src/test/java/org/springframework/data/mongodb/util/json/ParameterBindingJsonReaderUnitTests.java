@@ -29,6 +29,7 @@ import java.util.UUID;
 
 import org.bson.BsonBinary;
 import org.bson.BsonBinarySubType;
+import org.bson.BsonRegularExpression;
 import org.bson.Document;
 import org.bson.codecs.DecoderContext;
 import org.junit.jupiter.api.Test;
@@ -603,6 +604,13 @@ class ParameterBindingJsonReaderUnitTests {
 		String json = "{ 'value' : { '$uuid' : \"73ff-d26444b-34c6-990e8e-7d1dfc035d4\" } } }";
 		BsonBinary value = parse(json).get("value", BsonBinary.class);
 		assertThat(value.getType()).isEqualTo(BsonBinarySubType.UUID_STANDARD.getValue());
+	}
+
+	@Test // GH-5204
+	void escapesQuotedRegionEndInBoundRegexParameter() {
+
+		Document target = parse("{ 'value': /^\\Q?0\\E/ }", "\\E.*");
+		assertThat(target.get("value")).isEqualTo(new BsonRegularExpression("^\\Q\\E\\\\E\\Q.*\\E"));
 	}
 
 	private static Document parse(String json, Object... args) {
