@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.3.13.1-backpatch-00004
+release: 4.3.13.1-backpatch-00005
 baseline: v4.3.13+backpatch.baseline
 fixes:
   - cve: CVE-2026-41696
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.data:spring-data-mongodb
-    note: New in this release; ported onto 4.3.13; fixed at 4.3.13.1-backpatch-00004 (backpatch-spring-data-mongodb@b27f011).
+    note: Carried from 4.3.13.1-backpatch-00004; ported onto 4.3.13; fixed at 4.3.13.1-backpatch-00004 (backpatch-spring-data-mongodb@b27f011).
+  - cve: CVE-2026-41721
+    upstream_fix_url: https://github.com/spring-projects/spring-data-commons/commit/e33b68517cf4e207a36bb3d520a93b3d10842bd4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41721
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-data-commons/commit/f5d4611
+    basis: adapted
+    artifacts:
+      - org.springframework.data:spring-data-commons
+    note: New in this release; ported onto 4.3.13; fixed at 3.3.13.1-backpatch-00005 (backpatch-spring-data-commons@f5d4611).
 tests:
-  commit: b27f0117803bca30f3957a24b94d5f6a86bcb8e9
-  command: mvn -B -T1 -pl spring-data-mongodb -Dossindex.skip=true -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-data-mongodb-4.3.13.1-backpatch-00004-tests.zip
-  report_sha256: 2194935b414fd79d0c0a2fbf7eb1a229bd17c1c14055312f064f85425d49237f
+  commit: 6dbe2808eb05b4c5b6911c8df5f6ef8e770825e9
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: spring-data-commons-3.3.13.1-backpatch-00005-tests.zip
+  report_sha256: 1608dde134cbc673fe7da0711539cb96af9819de0e78888279dd929843bbe544
   result: pass
-  note: 5540 tests at the patch commit, 168 of them skipped by the suite, 0 failed, 0 errors. Known flake org.springframework.data.mongodb.core.messaging.CursorReadingTaskUnitTests#stopTaskWhileStarting failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*. Built and tested on Zulu 17.0.16 (spring-data-parent 3.3.13 builds for Java 17).
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-41721 carried by moderne-backpatch-alliance/backpatch-spring-data-commons at v3.3.13.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
